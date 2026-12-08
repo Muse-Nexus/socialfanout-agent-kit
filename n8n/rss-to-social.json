@@ -1,0 +1,123 @@
+{
+  "name": "Share new blog posts to social networks with RSS and Social Fanout",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "feedUrl": "https://example.com/feed.xml"
+      },
+      "id": "5f0c1a10-0001-4000-8000-000000000000",
+      "name": "New item in the feed",
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5f0c1a10-0002-4000-8000-000000000001",
+              "name": "text",
+              "value": "={{ $json.title }} {{ $json.link }}",
+              "type": "string"
+            },
+            {
+              "id": "5f0c1a10-0002-4000-8000-000000000002",
+              "name": "targets",
+              "value": "[\"bluesky\", \"threads\"]",
+              "type": "array"
+            },
+            {
+              "id": "5f0c1a10-0002-4000-8000-000000000003",
+              "name": "dryRun",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5f0c1a10-0002-4000-8000-000000000000",
+      "name": "Write the post",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://socialfanout.com/v1/publish",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text, targets: $json.targets, dryRun: $json.dryRun }) }}",
+        "options": {}
+      },
+      "id": "5f0c1a10-0003-4000-8000-000000000000",
+      "name": "Publish with Social Fanout",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Share new blog posts with RSS and Social Fanout\n\nEvery hour this checks an RSS feed. Each new item becomes one post: the title, then the link.\n\n1. In **New item in the feed**, replace the example URL with your feed.\n2. Open **Publish with Social Fanout** and create a **Header Auth** credential: Name `x-api-key`, Value your Social Fanout API key (it starts with `spk_`). The key stays in n8n's credential store, not in the workflow.\n3. In **Write the post**, set `targets` to the networks you want. Use the platform names shown for your connected accounts in Social Fanout.\n4. `dryRun` is **true**: test with **Fetch Test Event** and check the result. Nothing is posted.\n5. Set `dryRun` to **false**, then activate the workflow.\n\nThe response has `results` (one per network, with `ok`, `status`, `jobId` or an error `code`) and a `summary`. Don't re-run for a network that already succeeded.\n\nEach target needs a connected account in Social Fanout: https://socialfanout.com/quickstart",
+        "height": 520,
+        "width": 440
+      },
+      "id": "5f0c1a10-0004-4000-8000-000000000000",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -560
+      ]
+    }
+  ],
+  "connections": {
+    "New item in the feed": {
+      "main": [
+        [
+          {
+            "node": "Write the post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the post": {
+      "main": [
+        [
+          {
+            "node": "Publish with Social Fanout",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

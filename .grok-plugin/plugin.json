@@ -1,0 +1,38 @@
+{
+  "name": "social-fanout",
+  "version": "0.1.0",
+  "description": "Social Fanout publishes finished posts from an AI agent to social accounts you have already connected: Instagram, Threads, Facebook Pages, X, LinkedIn, TikTok, Pinterest, Reddit, Bluesky and Discord. Dry-run first, then publish or schedule, with one result per account. Availability depends on each connected account and each network.",
+  "author": {
+    "name": "Muse Nexus",
+    "email": "hello@socialfanout.com",
+    "url": "https://socialfanout.com"
+  },
+  "homepage": "https://socialfanout.com/agents",
+  "repository": "https://github.com/Muse-Nexus/socialfanout-agent-kit",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "social-fanout",
+    "social-media",
+    "publishing",
+    "scheduling",
+    "ai-agent",
+    "mcp",
+    "instagram",
+    "threads",
+    "facebook",
+    "linkedin",
+    "tiktok",
+    "bluesky"
+  ],
+  "skills": [
+    "./skills/socialfanout"
+  ],
+  "mcpServers": {
+    "social-fanout": {
+      "type": "http",
+      "url": "https://socialfanout.com/mcp",
+      "note": "Hosted Social Fanout MCP server. Signs in with OAuth on first connection; no API key is stored in this file."
+    }
+  }
+}

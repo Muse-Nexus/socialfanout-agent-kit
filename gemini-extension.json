@@ -1,0 +1,11 @@
+{
+  "name": "social-fanout",
+  "version": "0.1.0",
+  "description": "Social Fanout publishes finished posts from an AI agent to social accounts you have already connected: Instagram, Threads, Facebook Pages, X, LinkedIn, TikTok, Pinterest, Reddit, Bluesky and Discord. Dry-run first, then publish or schedule, with one result per account. Availability depends on each connected account and each network.",
+  "mcpServers": {
+    "social-fanout": {
+      "httpUrl": "https://socialfanout.com/mcp",
+      "description": "Hosted Social Fanout MCP server (streamable HTTP). Signs in with OAuth on first connection."
+    }
+  }
+}

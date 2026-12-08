@@ -1,0 +1,18 @@
+{
+  "name": "social-fanout",
+  "owner": {
+    "name": "Muse Nexus",
+    "email": "hello@socialfanout.com"
+  },
+  "metadata": {
+    "description": "Publish or schedule posts to eligible connected social accounts, with dry runs and per-account receipts.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "social-fanout",
+      "description": "Publish or schedule posts to eligible connected social accounts, with dry runs and per-account receipts.",
+      "source": "./claude/social-fanout"
+    }
+  ]
+}

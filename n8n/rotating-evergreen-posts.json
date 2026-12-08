@@ -1,0 +1,101 @@
+{
+  "name": "Publish a rotating evergreen post every weekday with Social Fanout",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "5f0c1a10-0001-4000-8000-000000000000",
+      "name": "Every weekday at 9am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Your evergreen posts. One is published per run, in order, then the list starts again.\nconst posts = [\n  'First evergreen post. Replace me.',\n  'Second evergreen post. Replace me.',\n  'Third evergreen post. Replace me.',\n];\n\n// Days since 1 Jan 1970 picks the post, so each day moves to the next one.\nconst day = Math.floor(Date.now() / 86400000);\nconst text = posts[day % posts.length];\n\nreturn [{ json: { text, targets: ['bluesky', 'linkedin'], dryRun: true } }];\n"
+      },
+      "id": "5f0c1a10-0002-4000-8000-000000000000",
+      "name": "Pick today's post",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://socialfanout.com/v1/publish",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text, targets: $json.targets, dryRun: $json.dryRun }) }}",
+        "options": {}
+      },
+      "id": "5f0c1a10-0003-4000-8000-000000000000",
+      "name": "Publish with Social Fanout",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Rotate evergreen posts with Social Fanout\n\nEvery weekday at 9am this publishes the next post from a list you keep in the **Pick today's post** node.\n\n1. Open **Pick today's post** and replace the example posts and the `targets` list.\n2. Open **Publish with Social Fanout** and create a **Header Auth** credential: Name `x-api-key`, Value your Social Fanout API key (it starts with `spk_`). The key stays in n8n's credential store, not in the workflow.\n3. `dryRun` is **true** in the code. Run the workflow once and check the result. Nothing is posted.\n4. Change `dryRun: true` to `dryRun: false`, then activate the workflow.\n\nThe schedule uses your n8n instance's time zone.\n\nThe response has `results` (one per network, with `ok`, `status`, `jobId` or an error `code`) and a `summary`. Don't re-run for a network that already succeeded.\n\nEach target needs a connected account in Social Fanout: https://socialfanout.com/quickstart",
+        "height": 540,
+        "width": 440
+      },
+      "id": "5f0c1a10-0004-4000-8000-000000000000",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -560
+      ]
+    }
+  ],
+  "connections": {
+    "Every weekday at 9am": {
+      "main": [
+        [
+          {
+            "node": "Pick today's post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick today's post": {
+      "main": [
+        [
+          {
+            "node": "Publish with Social Fanout",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

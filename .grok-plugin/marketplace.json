@@ -1,0 +1,37 @@
+{
+  "name": "social-fanout",
+  "description": "Publish or schedule posts to eligible connected social accounts, with dry runs and per-account receipts.",
+  "owner": {
+    "name": "Muse Nexus",
+    "email": "hello@socialfanout.com"
+  },
+  "plugins": [
+    {
+      "name": "social-fanout",
+      "description": "Social Fanout publishes finished posts from an AI agent to social accounts you have already connected: Instagram, Threads, Facebook Pages, X, LinkedIn, TikTok, Pinterest, Reddit, Bluesky and Discord. Dry-run first, then publish or schedule, with one result per account. Availability depends on each connected account and each network.",
+      "category": "productivity",
+      "source": {
+        "type": "local",
+        "path": "./"
+      },
+      "homepage": "https://socialfanout.com/agents",
+      "keywords": [
+        "social-fanout",
+        "social-media",
+        "publishing",
+        "scheduling",
+        "ai-agent",
+        "mcp",
+        "instagram",
+        "threads",
+        "facebook",
+        "linkedin",
+        "tiktok",
+        "bluesky"
+      ],
+      "domains": [
+        "socialfanout.com"
+      ]
+    }
+  ]
+}

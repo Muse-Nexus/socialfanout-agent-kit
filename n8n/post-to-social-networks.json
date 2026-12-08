@@ -1,0 +1,114 @@
+{
+  "name": "Post to social networks with Social Fanout",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "5f0c1a10-0001-4000-8000-000000000000",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5f0c1a10-0002-4000-8000-000000000001",
+              "name": "text",
+              "value": "Hello from n8n, posted with one HTTP call through Social Fanout.",
+              "type": "string"
+            },
+            {
+              "id": "5f0c1a10-0002-4000-8000-000000000002",
+              "name": "targets",
+              "value": "[\"bluesky\", \"discord\"]",
+              "type": "array"
+            },
+            {
+              "id": "5f0c1a10-0002-4000-8000-000000000003",
+              "name": "dryRun",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5f0c1a10-0002-4000-8000-000000000000",
+      "name": "Write the post",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://socialfanout.com/v1/publish",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text, targets: $json.targets, dryRun: $json.dryRun }) }}",
+        "options": {}
+      },
+      "id": "5f0c1a10-0003-4000-8000-000000000000",
+      "name": "Publish with Social Fanout",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Post to social networks with Social Fanout\n\n1. Open **Publish with Social Fanout** and create a **Header Auth** credential: Name `x-api-key`, Value your Social Fanout API key (it starts with `spk_`). The key stays in n8n's credential store, not in the workflow.\n2. In **Write the post**, set `text` and `targets` (platform names such as `bluesky`, `discord`, `twitter`).\n3. `dryRun` is **true**, so the first run only checks your key, routing and plan. Nothing is posted.\n4. When the dry run comes back `ok`, set `dryRun` to **false** to publish for real.\n\nThe response has `results` (one per network, with `ok`, `status`, `jobId` or an error `code`) and a `summary`. Don't re-run for a network that already succeeded.\n\nEach target needs a connected account in Social Fanout: https://socialfanout.com/quickstart",
+        "height": 460,
+        "width": 440
+      },
+      "id": "5f0c1a10-0004-4000-8000-000000000000",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -520
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Write the post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the post": {
+      "main": [
+        [
+          {
+            "node": "Publish with Social Fanout",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
