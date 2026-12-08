@@ -7,6 +7,24 @@
     "name": "Muse Nexus",
     "url": "https://socialfanout.com/connectors?ref=g1-claude-plugin&utm_source=claude&utm_medium=plugin_directory&utm_campaign=socialfanout_plugin&utm_content=website"
   },
+  "homepage": "https://socialfanout.com/agents?ref=g1-claude-plugin&utm_source=claude&utm_medium=plugin_directory&utm_campaign=socialfanout_plugin&utm_content=homepage",
+  "repository": "https://github.com/Muse-Nexus/socialfanout-agent-kit",
   "license": "MIT",
+  "keywords": [
+    "social-media",
+    "publishing",
+    "scheduling",
+    "cross-posting",
+    "mcp",
+    "instagram",
+    "threads",
+    "facebook",
+    "linkedin",
+    "tiktok",
+    "bluesky",
+    "pinterest",
+    "reddit",
+    "discord"
+  ],
   "privacyPolicyUrl": "https://socialfanout.com/privacy"
 }
