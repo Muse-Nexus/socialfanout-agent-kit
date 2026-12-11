@@ -1,0 +1,20 @@
+{
+  "name": "social-fanout",
+  "interface": {
+    "displayName": "Social Fanout"
+  },
+  "plugins": [
+    {
+      "name": "social-fanout",
+      "source": {
+        "source": "local",
+        "path": "./plugins/social-fanout"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

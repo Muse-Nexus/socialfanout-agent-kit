@@ -21,6 +21,8 @@ New accounts get a 7-day trial with no card: https://socialfanout.com/start
 | --- | --- | --- |
 | Claude (web, desktop, mobile) | Hosted connector: add `https://socialfanout.com/mcp` as a custom connector | OAuth |
 | Claude Code | `claude mcp add --transport http social-fanout https://socialfanout.com/mcp`, or the plugin below | OAuth |
+| Codex | `codex plugin marketplace add Muse-Nexus/socialfanout-agent-kit`, then install Social Fanout | OAuth |
+| Antigravity | `agy plugin install ./antigravity/social-fanout` from a clone of this repo | OAuth |
 | Cursor, Grok, Gemini CLI and other MCP clients | The hosted MCP URL `https://socialfanout.com/mcp` (manifests for each are in this repo) | OAuth |
 | OpenClaw, Hermes and other agents that run shell commands | The REST skill in `skills/socialfanout` | API key in `FANOUT_API_KEY` |
 | n8n | The workflows in `n8n/` | API key in an n8n credential |
@@ -40,6 +42,17 @@ In Claude Code 2.1.275 or later:
 The plugin lives in `claude/social-fanout`. It points Claude at the hosted
 connector and adds a publishing skill that keeps the dry run, the approval and
 the per-account receipt in order.
+
+## Codex plugin
+
+The Codex plugin lives in `plugins/social-fanout`, listed by
+`.agents/plugins/marketplace.json`. It connects Codex to the hosted connector
+and adds the same publishing skill as the Claude plugin.
+
+## Antigravity plugin
+
+The Antigravity plugin lives in `antigravity/social-fanout`, with the hosted
+connector in `mcp_config.json` and the same publishing skill.
 
 ## REST skill
 

@@ -1,0 +1,11 @@
+{
+  "name": "social-fanout",
+  "version": "0.1.0",
+  "description": "Publish finished posts from an AI agent to the social accounts you have connected, with a dry run first and one result per account.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Social Fanout",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  }
+}

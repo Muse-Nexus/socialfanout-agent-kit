@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "social-fanout": {
+      "url": "https://socialfanout.com/mcp",
+      "oauth": {}
+    }
+  }
+}
