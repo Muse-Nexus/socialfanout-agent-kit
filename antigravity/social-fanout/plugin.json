@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "social-fanout",
+  "displayName": "Social Fanout",
+  "description": "Publish or schedule finished posts to the social accounts you have connected, with a dry run first and one result per account.",
+  "version": "0.1.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Show which social accounts I have connected to Social Fanout",
+    "Dry-run this post to my connected Threads and Bluesky accounts",
+    "Schedule this post for tomorrow at 9 AM on my connected accounts"
+  ],
+  "author": {
+    "name": "Muse Nexus",
+    "email": "hello@socialfanout.com",
+    "url": "https://socialfanout.com"
+  },
+  "homepage": "https://socialfanout.com/agents",
+  "repository": "https://github.com/Muse-Nexus/socialfanout-agent-kit",
+  "license": "MIT",
+  "keywords": ["social-media", "publishing", "scheduling", "mcp"]
+}
