@@ -13,7 +13,7 @@ Pinterest, Reddit, Bluesky and Discord. Availability depends on each account's
 permissions and on each network.
 
 You need a Social Fanout account with at least one connected social account.
-New accounts get a 7-day trial with no card: https://socialfanout.com/start
+[Start a seven-day trial without a card](https://socialfanout.com/login.html?mode=signup&next=%2Fdashboard%2Fsetup).
 
 ## Pick your route
 
@@ -25,7 +25,7 @@ New accounts get a 7-day trial with no card: https://socialfanout.com/start
 | Antigravity | `agy plugin install ./antigravity/social-fanout` from a clone of this repo | OAuth |
 | Cursor, Grok, Gemini CLI and other MCP clients | The hosted MCP URL `https://socialfanout.com/mcp` (manifests for each are in this repo) | OAuth |
 | OpenClaw, Hermes and other agents that run shell commands | The REST skill in `skills/socialfanout` | API key in `FANOUT_API_KEY` |
-| n8n | The workflows in `n8n/` | API key in an n8n credential |
+| n8n | [Import a dry-run workflow](n8n/) or [install the community node on self-hosted n8n](n8n-node/) | API key in an n8n credential |
 | Your own code | The REST API: https://socialfanout.com/docs/api.md | API key |
 
 Directory listings in Claude, ChatGPT and other marketplaces are subject to

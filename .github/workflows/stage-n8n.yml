@@ -1,0 +1,90 @@
+# Configure npm to allow only staging for this workflow. A maintainer approves on npm.
+name: Stage n8n-nodes-socialfanout 0.1.0
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Reviewed main commit (full SHA)
+        required: true
+        type: string
+      sha256:
+        description: SHA-256 of the reviewed 0.1.0 npm pack tarball
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: stage-n8n-0.1.0
+  cancel-in-progress: false
+
+env:
+  TARBALL: n8n-nodes-socialfanout-0.1.0.tgz
+  EXPECTED_SHA256: ${{ inputs.sha256 }}
+
+jobs:
+  build:
+    if: github.repository == 'Muse-Nexus/socialfanout-agent-kit' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - name: Check the requested source and checksum
+        shell: bash
+        env:
+          REVIEWED_COMMIT: ${{ inputs.commit }}
+        run: |
+          test "$REVIEWED_COMMIT" = "$GITHUB_SHA"
+          [[ "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ ]] || exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Build and check the reviewed package
+        working-directory: n8n-node
+        shell: bash
+        run: |
+          test "$(npm --version)" = 11.21.3
+          test "$(node -p "require('./package.json').name")" = n8n-nodes-socialfanout
+          test "$(node -p "require('./package.json').version")" = 0.1.0
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm test
+          npm run lint
+          npm run scan
+          npm pack --ignore-scripts
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$TARBALL" | sha256sum -c -
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: n8n-package
+          path: n8n-node/${{ env.TARBALL }}
+          if-no-files-found: error
+          retention-days: 1
+
+  stage:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: n8n-package
+          digest-mismatch: error
+      - name: Verify the archive and stage it with npm provenance
+        shell: bash
+        run: |
+          test "$(npm --version)" = 11.21.3
+          [[ "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ ]] || exit 1
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$TARBALL" | sha256sum -c -
+          npm stage publish "./$TARBALL" --access public --tag latest --provenance --ignore-scripts --registry=https://registry.npmjs.org/
