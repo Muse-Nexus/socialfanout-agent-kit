@@ -1,0 +1,9 @@
+{
+  "node": "n8n-nodes-socialfanout.socialFanout",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Marketing & Content", "Communication"],
+  "resources": {
+    "primaryDocumentation": [{ "url": "https://socialfanout.com/docs/api.md" }]
+  }
+}

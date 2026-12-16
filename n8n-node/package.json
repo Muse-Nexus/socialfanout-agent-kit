@@ -1,0 +1,57 @@
+{
+  "name": "n8n-nodes-socialfanout",
+  "version": "0.1.0",
+  "description": "Publish or schedule a post with Social Fanout in n8n. Preview the request and see a separate result for each connected account.",
+  "keywords": [
+    "n8n-community-node-package",
+    "social fanout",
+    "social media",
+    "publishing",
+    "bluesky",
+    "threads",
+    "linkedin"
+  ],
+  "license": "MIT",
+  "homepage": "https://socialfanout.com/?ref=g1-n8n",
+  "author": {
+    "name": "Muse Nexus LLC",
+    "email": "mark@musenexus.studio"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Muse-Nexus/socialfanout-agent-kit.git",
+    "directory": "n8n-node"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "test": "node --test tests/*.test.cjs",
+    "scan": "cd .. && n8n-node/node_modules/.bin/scan-community-package ./n8n-node",
+    "prepublishOnly": "npm run build && npm test",
+    "typecheck": "tsc --noEmit",
+    "lint": "n8n-node lint"
+  },
+  "files": [
+    "dist",
+    "examples/preview-post.json"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/SocialFanoutApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/SocialFanout/SocialFanout.node.js"
+    ],
+    "strict": true
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.6.3",
+    "@n8n/scan-community-package": "1.7.0",
+    "n8n-workflow": "2.50.7",
+    "typescript": "^5.6.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
