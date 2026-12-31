@@ -25,7 +25,7 @@ You need a Social Fanout account with at least one connected social account.
 | Antigravity | `agy plugin install ./antigravity/social-fanout` from a clone of this repo | OAuth |
 | Cursor, Grok, Gemini CLI and other MCP clients | The hosted MCP URL `https://socialfanout.com/mcp` (manifests for each are in this repo) | OAuth |
 | OpenClaw, Hermes and other agents that run shell commands | The REST skill in `skills/socialfanout` | API key in `FANOUT_API_KEY` |
-| n8n | [Import a dry-run workflow](n8n/) or [install the community node on self-hosted n8n](n8n-node/) | API key in an n8n credential |
+| n8n | [Import a dry-run workflow](n8n/) or [install the community node](https://github.com/Muse-Nexus/n8n-nodes-socialfanout) | API key in an n8n credential |
 | Your own code | The REST API: https://socialfanout.com/docs/api.md | API key |
 
 Directory listings in Claude, ChatGPT and other marketplaces are subject to
